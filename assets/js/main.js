@@ -1616,7 +1616,7 @@ const Pages = {
             }).join('')}
                         </div>
                     </div>
-                    </div >
+                    </div>
 
     <div style="flex: 1; min-width: 300px;">
         <h2 class="section-title">Ma Messagerie</h2>
@@ -1633,23 +1633,23 @@ const Pages = {
                             `).join('') : '<p class="text-muted">Aucun message reçu.</p>'}
         </div>
     </div>
-                </div >
+                </div>
 
     <div class="dashboard-stats" style="margin-top: 3rem;">
         <div class="stat-card"><h3>100+</h3><p>Leçons complètes</p></div>
         <div class="stat-card"><h3>${Object.values(user.progress || {}).filter(p => p >= 100).length}</h3><p>Certificats</p></div>
     </div>
-            </div >
+            </div>
     `;
     },
 
     async courses() {
         const courses = await courseService.getAllCourses();
         return `
-    < div class="container page-header" >
+    <div class="container page-header">
                 <h1>Nos <span class="text-accent">Cours</span></h1>
                 <p>Des centaines de leçons pour maîtriser le web.</p>
-            </div >
+            </div>
     <div class="container course-grid">
         ${courses.map(course => `
                     <div class="course-card">
@@ -1667,7 +1667,7 @@ const Pages = {
 
     exercises() {
         return `
-    < div class="exercise-container" >
+    <div class="exercise-container">
                 <div class="editor-pane">
                     <div class="editor-header">
                         <h3>Éditeur HTML/CSS</h3>
@@ -1682,20 +1682,20 @@ const Pages = {
                     <div class="preview-header"><h3>Résultat</h3></div>
                     <iframe id="preview-frame" title="Preview"></iframe>
                 </div>
-            </div >
+            </div>
     `;
     },
 
     async lesson(courseId, lessonId) {
         const course = await courseService.getCourseById(courseId);
-        if (!course) return `< div class="container text-center" style = "padding: 4rem;" > <h2>Pas trouvé</h2></div > `;
+        if (!course) return `<div class="container text-center" style="padding: 4rem;"><h2>Pas trouvé</h2></div>`;
         if (!lessonId && course.modules[0]?.lessons[0]) lessonId = course.modules[0].lessons[0].id;
 
         const currentLesson = course.modules.flatMap(m => m.lessons).find(l => l.id === lessonId);
-        if (!currentLesson) return `< div class="container text-center" > <h2>Leçon non trouvée</h2></div > `;
+        if (!currentLesson) return `<div class="container text-center"><h2>Leçon non trouvée</h2></div>`;
 
         return `
-    < div class="course-viewer" >
+    <div class="course-viewer">
                 <aside class="course-sidebar">
                     <div class="sidebar-header"><a href="#courses" class="back-link">← Retour</a><h3>${course.title}</h3></div>
                     <div class="modules-list">
@@ -1728,15 +1728,16 @@ const Pages = {
                          <p class="text-muted small">Leçon ${lessonId}</p>
                     </div>
                 </main>
+            </div>
 `;
     },
 
     async exam(courseId) {
         const examData = MODULES_EXAMS[courseId];
-        if (!examData) return `< div class="container text-center" style = "padding: 4rem;" ><h2>Examen non trouvé</h2><a href="#dashboard" class="btn btn-primary">Retour au Dashboard</a></div > `;
+        if (!examData) return `<div class="container text-center" style="padding: 4rem;"><h2>Examen non trouvé</h2><a href="#dashboard" class="btn btn-primary">Retour au Dashboard</a></div>`;
 
         return `
-    < div class="container auth-container" >
+    <div class="container auth-container">
         <div class="auth-card" style="max-width: 900px;">
             <h2>📝 ${examData.title}</h2>
             <div style="background: var(--bg-card); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 2rem; border-left: 4px solid var(--accent-color);">
@@ -1769,7 +1770,7 @@ const Pages = {
                 </div>
             </form>
         </div>
-            </div >
+            </div>
     `;
     }
 };
